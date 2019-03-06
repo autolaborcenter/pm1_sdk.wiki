@@ -15,13 +15,18 @@ struct result {
 # 连接控制
 
 - `std::vector<std::string> serial_ports()`
+
   - 描述：列出当前系统上所有串口的名字
   - 返回：串口名字列表
+
 - `result initialize(std::string port = "")`
+
   - 描述：初始化
   - 参数 `port`：串口名，若为空，选取任意一个可用的串口
   - 返回：指令执行的结果
+
 - `result shutdown()`
+
   - 描述：关闭
   - 返回：指令执行的结果
 
@@ -79,12 +84,17 @@ struct result {
 - 过程控制
 
   - `result pause()`
+
     - 描述：暂停执行阻塞控制
     - 返回：指令执行的结果
+
   - `result resume()`
+
     - 描述：恢复执行阻塞控制
     - 返回：指令执行的结果
+
   - `void delay(double time)`
+  
     - 描述：延时
     - 参数 `time`：时间（s，非负）
 
@@ -96,9 +106,12 @@ struct Odometry { double x, y, yaw, vx, vy, w; };
 ```
 
 - `Odometry GetOdometry()`
+
   - 描述：获取里程计值
   - 返回：里程计的计量值
+
 - `result drive(double v, double w)`
+
   - 描述：控制机器人运行
   - 参数 `v`：线速度（m/s）
   - 参数 `w`：角速度（rad/s）
