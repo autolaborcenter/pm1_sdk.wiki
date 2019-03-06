@@ -15,6 +15,6 @@ PM1 SDK 是使用 **C++11** 实现的 Autolabor PM1 机器人底盘开发工具�
 
 * [安装指南]()
 * [使用说明及案例]()
-* [API 参考](API-reference.md)
+* [API 参考](API-reference)
 * [常见问题及注意事项]()
 
