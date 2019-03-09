@@ -1,10 +1,8 @@
-# CAN 编解码原理
-
 本节介绍机器人底盘与上位机通信使用的 `AutoCAN` 协议，以及 C++ 模板元加速编解码的原理。
 
 *命名空间：`autolabor::can`*
 
-## AutoCAN 协议
+# AutoCAN 协议
 
 `AutoCAN` 协议实际上是 CAN 总线链路层协议在串行总线中的映射。在 `AutoCAN` 协议中定义了两种包：
 
