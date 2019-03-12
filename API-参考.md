@@ -1,16 +1,25 @@
-- 命名空间 `autolabor::pm1`
-- 反馈数据结构
+# 约定
 
-```c++
-/** 表示全局指令执行的结果 */
-struct result {
-	/** 错误信息 */
-	const std::string error_info;
+* 命名空间
 
-    /** 判断结果是否是成功的 */
-	explicit operator bool() const;
-};
-```
+   `autolabor::pm1`
+
+* 参数
+
+  | 参数类型   | 单位  | 取值范围 | 正方向 |
+  | ---------- | ----- | -------- | ------ |
+  | *线速度*   | m/s   | 实数     | 前     |
+  | *角速度*   | rad/s | 实数     | 逆时针 |
+  | *轨迹路程* | m     | 非负实数 | -      |
+  | *转向路程* | rad   | 非负实数 | -      |
+  | *转弯半径* | m     | 实数     | 逆时针 |
+  | *时间段*   | s     | 非负实数 | -      |
+
+* 坐标系
+
+  * 所有坐标系为右手系；
+  * 机器人启动时或里程计清零时，认为机器人坐标系和里程计坐标系重合；
+  * 机器人坐标系正方向向机器人前方；
 
 # 连接控制
 
@@ -39,46 +48,43 @@ struct result {
   - `result go_straight(double speed, double distance)`
 
     - 描述：直走
-    - 参数 `speed`：线速度（m/s）
-    - 参数 `distance`：行驶距离（m，非负）
+    - 参数 `speed`：*线速度*
+    - 参数 `distance`：*轨迹路程*
     - 返回：指令执行的结果
 
   - `result go_straight_timing(double speed, double time)`
 
     - 描述：直走
-    - 参数 `speed`：线速度（m/s）
-    - 参数 `time`：行驶时间（s，非负）
+    - 参数 `speed`：*线速度*
+    - 参数 `time`：*时间段*
     - 返回：指令执行的结果
 
   - `result go_arc(double speed, double r, double rad)`
 
     - 描述：走圆弧
-    - 参数 `speed`：线速度（m/s）
-    - 参数 `r`：转弯半径（m）
-    - 参数 `rad`：行驶弧度（rad，非负）
+    - 参数 `speed`：*线速度*
+    - 参数 `r`：*转弯半径*
+    - 参数 `rad`：*转向路程*
     - 返回：指令执行的结果
 
   - `result go_arc_timing(double speed, double r, double time)`
-
     - 描述：走圆弧
-    - 参数 `speed`：线速度（m/s）
-    - 参数 `r`：转弯半径（m）
-    - 参数 `time`：行驶时间（s，非负）
-
+    - 参数 `speed`：*线速度*
+    - 参数 `r`：*转弯半径*
+    - 参数 `time`：*时间段*
     - 返回：指令执行的结果
 
   - `result turn_around(double speed, double rad)`
-
     - 描述：原地转
-    - 参数 `speed`：角速度（rad/s）
-    - 参数 `rad`：弧度（rad，非负）
+    - 参数 `speed`：*角速度*
+    - 参数 `rad`：*转向路程*
     - 返回：指令执行的结果
 
   - `result turn_around_timing(double speed, double time)`
 
     - 描述：原地转
-    - 参数 `speed`：角速度（rad/s）
-    - 参数 `time`：时间（s，非负）
+    - 参数 `speed`：*角速度*
+    - 参数 `time`：*时间段*
     - 返回：指令执行的结果
 
 - 过程控制
@@ -94,25 +100,20 @@ struct result {
     - 返回：指令执行的结果
 
   - `void delay(double time)`
-  
+
     - 描述：延时
-    - 参数 `time`：时间（s，非负）
+    - 参数 `time`：*时间段*
 
 ## 状态交互
 
-```c++
-/** 轮速里程计数据结构 */
-struct Odometry { double x, y, yaw, vx, vy, w; };
-```
-
-- `Odometry GetOdometry()`
-
+- `struct odometry { double x, y, yaw, vx, vy, w; } get_odometry()`
   - 描述：获取里程计值
   - 返回：里程计的计量值
 
 - `result drive(double v, double w)`
 
   - 描述：控制机器人运行
-  - 参数 `v`：线速度（m/s）
-  - 参数 `w`：角速度（rad/s）
+  - 参数 `v`：*线速度*
+  - 参数 `w`：*角速度*
   - 返回：指令执行的结果
+
