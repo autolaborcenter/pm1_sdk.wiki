@@ -106,9 +106,15 @@
 
 ## 状态交互
 
-- `struct odometry { double x, y, yaw, vx, vy, w; } get_odometry()`
+- `struct odometry { double x, y, yaw, vx, vy, w; }`
+
+- odometry `get_odometry()`
   - 描述：获取里程计值
   - 返回：里程计的计量值
+
+- result `reset_odometry()`
+  - 描述：清除里程计累计值
+  - 返回：指令执行的结果
 
 - `result drive(double v, double w)`
 
