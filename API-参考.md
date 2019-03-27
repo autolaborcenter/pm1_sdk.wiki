@@ -108,11 +108,11 @@
 
 - `struct odometry { double x, y, yaw, vx, vy, w; }`
 
-- result<odometry> `get_odometry()`
+- `result<odometry> get_odometry()`
   - 描述：获取里程计值
   - 返回：里程计的计量值
 
-- result<void> `reset_odometry()`
+- `result<void> reset_odometry()`
   - 描述：清除里程计累计值
   - 返回：指令执行的结果
 
