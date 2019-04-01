@@ -1,6 +1,7 @@
 # 目录
 
-* [API 约定](API-约定)
+* [API 约定](API-convention)
+* [`result`](result)
 * 连接控制
   * [`serial_ports`](serial_ports)
   * [`initialize`](initialize)
