@@ -1,6 +1,15 @@
+# autolabor::pm1::initialize
+
+定义于头文件 `pm1_sdk.h`
+
+---
+
 ```c++
-result<std::string> initialize(const std::string &port = "");
+autolabor::pm1::result<std::string> 
+autolabor::pm1::initialize(const std::string &port = "");
 ```
+
+---
 
 初始化与机器人底盘的串口连接。
 

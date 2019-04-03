@@ -1,6 +1,15 @@
+# autolabor::pm1::initialize
+
+定义于头文件 `pm1_sdk.h`
+
+---
+
 ```c++
-std::vector<std::string> serial_ports();
+std::vector<std::string> 
+autolabor::pm1::serial_ports();
 ```
+
+---
 
 返回连接到计算机的串口列表。
 
