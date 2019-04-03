@@ -3,7 +3,7 @@
 * [API 约定](API-约定)
 * [`autolabor::pm1::result`](result)
 * 连接控制
-  * [`autolabor::pm1::serial_ports`](pm1::serial_ports)
+  * [`autolabor::pm1::serial_ports`](serial_ports)
   * [`autolabor::pm1::initialize`](initialize)
   * [`autolabor::pm1::shutdown`](shutdown)
 * 动作控制
