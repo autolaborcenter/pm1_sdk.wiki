@@ -1,4 +1,4 @@
-# autolabor::pm1::initialize
+# autolabor::pm1::serial_ports
 
 定义于头文件 `pm1_sdk.h`
 
