@@ -2,6 +2,7 @@
 
 * [API 约定](API-约定)
 * [`autolabor::pm1::result`](result)
+* [`autolabor::pm1::result::operator bool`](result_operator_bool)
 * 连接控制
   * [`autolabor::pm1::serial_ports`](serial_ports)
   * [`autolabor::pm1::initialize`](initialize)

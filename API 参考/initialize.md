@@ -21,7 +21,7 @@ autolabor::pm1::initialize(const std::string &port = "");
 
 包含执行结果的 `result` 结构体。
 
-若初始化成功，`result.data` 保存实际连接到的串口名字。
+若初始化成功，`result.value` 保存实际连接到的串口名字。
 
 若初始化失败，`result.error_info` 保存错误信息。
 
@@ -42,7 +42,8 @@ autolabor::pm1::initialize(const std::string &port = "");
 int main() {
 	auto result = autolabor::pm1::initialize();
 	if (result)
-		std::cout << "connected to " << result.data << ", which may be a pm1 chassis" << std::endl;
+		std::cout << "connected to " << result.value 
+		          << ", which may be a pm1 chassis" << std::endl;
 	else
 		std::cerr << "initialize failed, because:" << std::endl
 		          << result.error_info << std::endl;
