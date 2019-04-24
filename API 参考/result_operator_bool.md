@@ -1,6 +1,6 @@
 # autolabor::pm1::result::operator bool
 
-定义于头文件 `pm1_sdk.h`
+声明于头文件 [`pm1_sdk.h`](https://github.com/autolaborcenter/pm1_sdk/blob/master/src/main/pm1_sdk.h)
 
 ---
 
@@ -20,7 +20,7 @@ explicit autolabor::pm1::result<t>::operator bool() const;
 # 返回值
 
 若产生 `result` 的操作执行正常返回则为 `true`，否则为 `false`。
- 
+
 # 注意
 
 这个函数等价于 `result.error_info.empty()`。
