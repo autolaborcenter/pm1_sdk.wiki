@@ -1,6 +1,6 @@
 # autolabor::pm1::get_defualt_parameter
 
-定义于头文件 `pm1_sdk.h`
+定义于头文件 [`pm1_sdk.h`](https://github.com/autolaborcenter/pm1_sdk/blob/master/src/main/pm1_sdk.h)
 
 ---
 
