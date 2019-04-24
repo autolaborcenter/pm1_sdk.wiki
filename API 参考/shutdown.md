@@ -35,7 +35,7 @@ autolabor::pm1::shutdown();
 #include "pm1_sdk.h"
 
 int main() {
-    using namespace autolabor::pm1;
+	using namespace autolabor::pm1;
     
 	std::thread([] {
 		while (true) {
